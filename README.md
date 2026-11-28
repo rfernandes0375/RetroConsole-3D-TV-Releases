@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.18`):**  
+> **Download direto da versão mais recente (`v1.3.19`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -122,6 +122,11 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 ---
 
 ## Histórico de Versões
+
+### v1.3.19 (código 33)
+- **Correção definitiva do bloqueio LibCrypt em *Resident Evil 3: Nemesis* e *Parasite Eve II*:**
+  - Migração de *Resident Evil 3: Nemesis* (`archive.org`, `.bin`/`.cue` puros em 60 Hz) e *Parasite Eve II* Discos 1 e 2 (`downloads.retrostic.com`, `.bin`/`.cue` puros em 60 Hz) para edições **USA (NTSC-U)**, eliminando a proteção antipirataria **LibCrypt** das edições PAL (`SLES-02529` / `SLES-02558` / `SLES-12558`) que travava o jogo na tela inicial de aviso sem arquivo `.sbi`.
+  - Invalidação automática de slots antigos no cache persistente (`kept_rom/`) contendo discos PAL LibCrypt sem `.sbi`, descartando apenas o auto-save preventivo (`slot0.state`) e preservando integralmente saves manuais (`slot1.state`) e Memory Cards.
 
 ### v1.3.18 (código 32)
 - **Decodificação local automática de imagens `.ECM` de PS1 (`EcmDecoder`):**
