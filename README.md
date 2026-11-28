@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.17`):**  
+> **Download direto da versão mais recente (`v1.3.18`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -122,6 +122,11 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 ---
 
 ## Histórico de Versões
+
+### v1.3.18 (código 32)
+- **Decodificação local automática de imagens `.ECM` de PS1 (`EcmDecoder`):**
+  - Conversão direta em streaming de pacotes extraídos contendo `.bin.ecm` / `.img.ecm` para `.bin` / `.img` com reconstrução bit a bit de setores EDC/ECC, validação obrigatória do checksum EDC final e geração automática de `.cue` quando ausente.
+  - Elimina downloads repetidos e quedas para espelhos lentos em títulos como *Resident Evil 3: Nemesis*, *Final Fantasy VII (Disc 1)*, *Tomb Raider*, *Tony Hawk's Pro Skater 3*, *Tales of Destiny II* e *Thousand Arms*, mantendo checagem de espaço livre e failover automático caso um `.ecm` esteja corrompido.
 
 ### v1.3.17 (código 31)
 - **Resiliência automática de DNS e seleção de espelhos (`ResilientDohDns` / `EphemeralRomManager`):**
