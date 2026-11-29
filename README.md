@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.19`):**  
+> **Download direto da versão mais recente (`v1.3.20`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -122,6 +122,11 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 ---
 
 ## Histórico de Versões
+
+### v1.3.20 (código 34)
+- **Seletor de modo de controle PS1 (`DualShock` ↔ `Digital`) por jogo e correção de *Metal Slug X*:**
+  - Adicionada opção **Controle: DualShock (Analógico) / Digital (Padrão)** no Menu Rápido exclusivo do PlayStation 1, aplicada em tempo real via `setControllerType` e salva individualmente por jogo (`UserPrefsRepository`).
+  - *Metal Slug X (PS1)* passa a iniciar automaticamente em modo **Digital (Padrão)**, evitando que o `PCSX-ReARMed` force o modo analógico (`Auto-enabling dualshock analog mode`) que bloqueava o botão `Start` e os comandos na tela inicial, mantendo o analógico esquerdo espelhado no D-Pad ativo e o padrão `DualShock` inalterado nos demais jogos de PS1.
 
 ### v1.3.19 (código 33)
 - **Correção definitiva do bloqueio LibCrypt em *Resident Evil 3: Nemesis* e *Parasite Eve II*:**
