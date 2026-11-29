@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.22`):**  
+> **Download direto da versão mais recente (`v1.3.23`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -123,13 +123,12 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 
 ## Histórico de Versões
 
-### v1.3.22 (código 36)
-- **Aceleração de downloads PS1 (`SpeedProbe` / `SegmentedRangeDownloader`):**
-  - Correção do *Speed Probe* (`512 KB`) para medir a vazão real do corpo após o TTFB com desempate suave em `SourceSpeedSelector`, impedindo que CDNs rápidas de TTFB frio percam para espelhos lentos.
-  - Elevação do gatilho de troca automática por lentidão sustentada (`SlidingWindowSpeedMonitor`) de `512 KB/s` para `1,5 MB/s` quando há espelho alternativo, somada a download paralelo adaptativo com **4 conexões HTTP `Range`** (`SegmentedRangeDownloader`) para fontes diretas lentas/moderadas (`>= 16 MB`), com recuo automático para 1 conexão.
-- **Catálogo PS1:** migração de *Tales of Destiny II* (3 discos) e *Thousand Arms* (2 discos) para os pacotes individuais por disco no `lolroms.com`.
+### v1.3.23 (código 37)
+- **Modularização interna e documentação de engenharia (`EphemeralRomManager` / `docs/ARCHITECTURE.md`):**
+  - Extração acíclica do pipeline de ROMs em `RomCacheStore`, `RomArchiveExtractor` e `RomDownloadClient` atrás da fachada `EphemeralRomManager`, mantendo 100% dos contratos e invariantes existentes.
+  - Adição de documentação arquitetural (`docs/ARCHITECTURE.md` com mapa de threading `UI` / `IO` / `GLThread` e ADRs), testes isolados dos novos componentes (`RomStorageModularizationTest`) e renomeação dos testes `Wave*Test` para nomes orientados a domínio.
 
-> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.21`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
+> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.22`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
 
