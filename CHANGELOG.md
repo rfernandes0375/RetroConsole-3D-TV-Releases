@@ -7,6 +7,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.23 (código 37)
+- **Modularização interna do pipeline de ROMs (`EphemeralRomManager`):**
+  - Divisão da antiga classe monolítica (~3.380 linhas) em componentes coesos com grafo de dependências estritamente acíclico: [`RomCacheStore`](app/src/main/java/com/retroconsole3d/tv/data/RomCacheStore.kt) (caches `active_rom/` e `kept_rom/`, saves, validações e limpeza), [`RomArchiveExtractor`](app/src/main/java/com/retroconsole3d/tv/data/RomArchiveExtractor.kt) (`.7z`/`.rar`/`.zip`, `.ecm`, validação de cabeçalho e proteção anti Zip-Slip) e [`RomDownloadClient`](app/src/main/java/com/retroconsole3d/tv/data/RomDownloadClient.kt) (HTTP/HTTPS, Drive, `SpeedProbe` e coordenação com `SegmentedRangeDownloader`), preservando `EphemeralRomManager` como fachada compatível.
+- **Documentação técnica (`docs/ARCHITECTURE.md`) e suíte de testes por domínio:**
+  - Criação do documento [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) com visão de processos (`Main` vs. `:player`), **mapa de threading (`UI` / `IO` / `GLThread` / `Oboe`)**, ciclo de vida de caches/saves e ADRs.
+  - Renomeação dos testes `Wave*Test` para nomes orientados ao comportamento (`ArcadeAndDiscValidationContractTest`, `WebViewHardeningAndOtaDelegationTest` e `R8ReleaseMinificationRulesTest`) e adição da suíte [`RomStorageModularizationTest`](app/src/test/java/com/retroconsole3d/tv/RomStorageModularizationTest.kt).
+
 ### v1.3.22 (código 36)
 - **Aceleração de downloads PS1 e seleção inteligente de espelhos (`SpeedProbe` / `SegmentedRangeDownloader`):**
   - Correção do *Speed Probe* (`512 KB`, orçamento preservado em `4,0 s`): medição do throughput sobre a transferência do corpo após o TTFB e desempate suave (`TTFB_TIEBREAKER_SCALE_MS = 10_000.0`), evitando que CDNs frias de alta banda (`downloads.retrostic.com`) percam para espelhos com TTFB menor porém limitados em velocidade.
