@@ -7,6 +7,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.22 (código 36)
+- **Aceleração de downloads PS1 e seleção inteligente de espelhos (`SpeedProbe` / `SegmentedRangeDownloader`):**
+  - Correção do *Speed Probe* (`512 KB`, orçamento preservado em `4,0 s`): medição do throughput sobre a transferência do corpo após o TTFB e desempate suave (`TTFB_TIEBREAKER_SCALE_MS = 10_000.0`), evitando que CDNs frias de alta banda (`downloads.retrostic.com`) percam para espelhos com TTFB menor porém limitados em velocidade.
+  - Elevação do gatilho de troca automática por lentidão sustentada (`SlidingWindowSpeedMonitor`) de `512 KB/s` para `1,5 MB/s` quando há espelho alternativo disponível.
+  - Novo `SegmentedRangeDownloader`: download paralelo adaptativo com **4 conexões HTTP `Range`** para fontes diretas `>= 16 MB` que respondem `206 Partial Content` com velocidade abaixo de `8 MB/s` (incluindo fontes únicas), mantendo recuo automático para conexão simples caso o servidor não suporte `Range` ou limite requisições (`429`/`503`).
+- **Catálogo PS1 (`Tales of Destiny II` e `Thousand Arms`):**
+  - Migração para pacotes individuais por disco no `lolroms.com` (3 discos em *Tales of Destiny II* e 2 discos em *Thousand Arms*), eliminando o gargalo de `0,1 MB/s` dos arquivos consolidados anteriores.
+
 ### v1.3.21 (código 35)
 - **Endurecimento OTA (`AppUpdateManager` / `HomeOtaUpdateController`) e backup Android:**
   - Exigência estrita de esquema `https://` em `apkUrl` tanto no `parseManifestJson` quanto antes do download em `downloadAndVerifyApk` (permitindo loopback apenas em testes unitários explícitos).
