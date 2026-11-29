@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.21`):**  
+> **Download direto da versão mais recente (`v1.3.22`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -22,7 +22,7 @@ Em vez de instalar gigabytes de jogos no aparelho, o aplicativo opera de forma h
 ## Principais Recursos
 
 - **Catálogo unificado com 630 jogos e capas locais:**
-  - **Clássicos 3D (430 títulos):** **295 de Nintendo 64** e **135 de PlayStation 1** (incluindo **24 jogos multi-disco** de 2, 3 e 4 CDs).
+  - **Clássicos 3D (430 títulos):** **295 de Nintendo 64** e **135 de PlayStation 1** (incluindo **26 jogos multi-disco** de 2, 3 e 4 CDs).
   - **Clássicos 2D integrados do RetroArcade TV (200 títulos):** **82 de Arcade**, **61 de Super Nintendo (SNES)** e **57 de Mega Drive**.
   - Filtros combináveis por plataforma (**Todos**, **Favoritos**, **Recentes**, **Com Save**, **PS1**, **N64**, **Arcade**, **SNES**, **Mega Drive**), gênero, busca sem acento e modo `2 Jogadores`.
 - **Arquitetura Híbrida de Dois Motores Isolados:**
@@ -123,14 +123,13 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 
 ## Histórico de Versões
 
-### v1.3.21 (código 35)
-- **Endurecimento OTA (`AppUpdateManager` / `HomeOtaUpdateController`) e backup Android:**
-  - Exigência estrita de esquema `https://` em `apkUrl` no manifesto e antes do download, somada à verificação do certificado de assinatura do APK baixado contra o aplicativo instalado antes de abrir o instalador.
-  - Desativação explícita de backup automático (`android:allowBackup="false"`).
-- **Padronização de build, análise estática e CI/CD:**
-  - Adoção de **Gradle Version Catalog** (`gradle/libs.versions.toml`), integração do **Detekt** e verificação automática de `testDebugUnitTest`, `detekt` e `lintDebug` nos workflows do GitHub Actions (com arquivamento privado de `mapping.txt` R8, proteção contra sobrescrita de release e `CHANGELOG.md` dedicado).
+### v1.3.22 (código 36)
+- **Aceleração de downloads PS1 (`SpeedProbe` / `SegmentedRangeDownloader`):**
+  - Correção do *Speed Probe* (`512 KB`) para medir a vazão real do corpo após o TTFB com desempate suave em `SourceSpeedSelector`, impedindo que CDNs rápidas de TTFB frio percam para espelhos lentos.
+  - Elevação do gatilho de troca automática por lentidão sustentada (`SlidingWindowSpeedMonitor`) de `512 KB/s` para `1,5 MB/s` quando há espelho alternativo, somada a download paralelo adaptativo com **4 conexões HTTP `Range`** (`SegmentedRangeDownloader`) para fontes diretas lentas/moderadas (`>= 16 MB`), com recuo automático para 1 conexão.
+- **Catálogo PS1:** migração de *Tales of Destiny II* (3 discos) e *Thousand Arms* (2 discos) para os pacotes individuais por disco no `lolroms.com`.
 
-> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.20`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
+> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.21`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
 
