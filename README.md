@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.24`):**  
+> **Download direto da versão mais recente (`v1.3.25`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -136,6 +136,11 @@ Como os clássicos 2D usam o motor Web ad-free integrado (`ArcadeWebView`) em ve
 
 ## Histórico de Versões
 
+### v1.3.25 (código 39)
+- **Correção da verificação de assinatura OTA no Android 9–11 / Fire OS 7–8 (`AppUpdateManager`):**
+  - Combinação das flags `GET_SIGNING_CERTIFICATES` e `GET_SIGNATURES` ao consultar certificados de APKs baixados, contornando o bug do `PackageManager` em API 28–30 que retornava `signingInfo == null` e bloqueava falsamente o OTA com erro *"Assinatura do APK divergente"*.
+  - Cadeia segura de extração (`apkContentsSigners` → `signingCertificateHistory` → `signatures` → leitura direta dos certificados X.509 do APK via `JarFile` validado), garantindo bloqueio real apenas quando o certificado for de fato diferente.
+
 ### v1.3.24 (código 38)
 - **Publicação OTA atômica e idempotente (`.github/workflows/release.yml`):**
   - Desativação de cancelamento no meio da publicação (`cancel-in-progress: false`), criação/reuso da release em rascunho oculto (`--draft`), envio dos assets (`RetroConsole3D-FireTV.apk` e `version.json`), conferência automática dos tamanhos via `--json assets` e promoção final atômica (`--draft=false --latest`).
@@ -143,7 +148,7 @@ Como os clássicos 2D usam o motor Web ad-free integrado (`ArcadeWebView`) em ve
   - Exibição automática única na primeira abertura (persistida em `UserPrefsRepository` e reabrível a qualquer momento em **Sobre**) diferenciando explicitamente **Jogos 3D (PS1 e N64)** de **Clássicos 2D Online (Arcade, SNES e Mega Drive)**, inclusive atalhos (`L3+R3`/`Select+Start` vs. `Menu`/`L1+R1`, `Voltar 2×`), Cursor Virtual TV, Trocar `P1 ↔ P2`, cache, saves e aviso legal.
   - Alinhamento do `README.md` com a tabela completa de controles e recursos dos Clássicos 2D Online.
 
-> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.23`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
+> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.24`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
 
