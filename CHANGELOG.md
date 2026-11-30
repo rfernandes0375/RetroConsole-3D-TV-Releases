@@ -7,6 +7,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.29 (código 43)
+- **DRIVE_API_KEY deixa de ser obrigatória no CI/Release:**
+  - Como N64 e PS1 são 100% links diretos HTTPS, a chave do Google Drive foi removida da validação de segredos e dos passos de build do GitHub Actions (`ci.yml` / `release.yml`). O app segue compilando com chave vazia e mantém o fallback Drive apenas para overrides manuais de `rom_sources.json`.
+
 ### v1.3.28 (código 42)
 - **Correção crítica na preservação de capas do N64 (`DriveFolderSync` / `HomeActivity`):**
   - Desativada a consulta em segundo plano a pastas legadas do Google Drive no `DriveFolderSync.syncFolders` (já que 100% dos catálogos N64 e PS1 agora utilizam links diretos HTTPS de alta velocidade).
