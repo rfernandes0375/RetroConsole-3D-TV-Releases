@@ -136,6 +136,11 @@ Como os clássicos 2D usam o motor Web ad-free integrado (`ArcadeWebView`) em ve
 
 ## Histórico de Versões
 
+### v1.3.26 (código 40)
+- **Enquadramento do N64 sem faixas de ruído nas bordas (`CoreConfig` / `NativePlayerActivity`):**
+  - Ativado o corte de *overscan* do núcleo `mupen64plus_next` (topo/base 10 e laterais 8 pixels nativos) e zoom sutil de 2% (`resolveSurfaceScale`) apenas no N64, eliminando as faixas com artefatos em jogos como *Star Fox 64* sem cortar HUD/textos. O PS1 permanece idêntico e nada é alterado no OpenGL em tempo de execução.
+- **Novo jogo no catálogo N64:** *Super Mario 64 (USA)* (`.7z`, com espelho de contingência e capa embutida), totalizando 296 jogos N64 e 431 jogos 3D.
+
 ### v1.3.25 (código 39)
 - **Correção da verificação de assinatura OTA no Android 9–11 / Fire OS 7–8 (`AppUpdateManager`):**
   - Combinação das flags `GET_SIGNING_CERTIFICATES` e `GET_SIGNATURES` ao consultar certificados de APKs baixados, contornando o bug do `PackageManager` em API 28–30 que retornava `signingInfo == null` e bloqueava falsamente o OTA com erro *"Assinatura do APK divergente"*.
