@@ -2,7 +2,7 @@
 
 Aplicativo nativo para **Android TV** e **Amazon Fire TV**, desenvolvido por **Rodrigo Ferreira**, reunindo **630 clássicos** de **PlayStation 1 (PS1)**, **Nintendo 64 (N64)**, **Arcade**, **Super Nintendo (SNES)** e **Mega Drive** com interface desenhada para controle remoto (D-Pad) e controles Bluetooth (como DualShock 4 e gamepads padrão Android).
 
-> **Download direto da versão mais recente (`v1.3.23`):**  
+> **Download direto da versão mais recente (`v1.3.24`):**  
 > - **Pelo Downloader (Fire TV / Android TV):** código **`3690043`** (`aftv.news/3690043`)  
 > - **Link direto do APK:** [Baixar RetroConsole3D-FireTV.apk](https://github.com/rfernandes0375/RetroConsole-3D-TV-Releases/releases/latest/download/RetroConsole3D-FireTV.apk)
 
@@ -119,16 +119,31 @@ Para entregar imagem mais nítida em TVs Full HD sem sacrificar os **60 FPS** ne
 
 > **Atalhos extras no catálogo:** `Menu`, `L2` ou `F1` abrem o painel de **Busca e Filtros Rápidos** em qualquer ponto da rolagem; `Busca`, `/` ou `F3` focam direto a caixa de pesquisa; `Voltar` enquanto a grade estiver rolada retorna ao topo nos filtros; `L1`/`R1` alternam abas; `R2` inicia um jogo aleatório; e `△` (`Y`) ou segurar `OK` adicionam/removem o jogo focado dos **Favoritos**.
 
+#### Clássicos 2D Online (Arcade, SNES e Mega Drive)
+
+Como os clássicos 2D usam o motor Web ad-free integrado (`ArcadeWebView`) em vez do `:player` 3D, os atalhos e recursos do menu são próprios:
+
+| Ação / Recurso | Controle (Gamepad / Controle Remoto) | Teclado / Emulador |
+| :--- | :--- | :--- |
+| **Iniciar / Focar / Ação** | Cruz (`✕`) / `Enter` | `Z` / `Enter` / `Espaço` |
+| **Coin / Select** | `Share` ou `L3` | `Shift Dir.` |
+| **Start** | `Options` / `Start` | `Enter` |
+| **Abrir / Fechar Menu 2D** | **`Menu`**, **`L1 + R1`**, `L3 + R3` ou `Select + Start` | `F1` ou `Menu` |
+| **Sair ao Catálogo** | Pressione **`Voltar` 2×** (confirmação dupla) | `Esc` / `Back` 2× |
+| **Recursos exclusivos do Menu 2D** | **Cursor Virtual TV**, **Trocar `P1 ↔ P2`**, **Modo Leve (GPU)**, **Volume/Mudo**, **Galeria de Estados**, **Proporção `16:9`/`4:3`**, **Cheats** e **Barra do Emulador** | D-Pad + OK |
+
 ---
 
 ## Histórico de Versões
 
-### v1.3.23 (código 37)
-- **Modularização interna e documentação de engenharia (`EphemeralRomManager` / `docs/ARCHITECTURE.md`):**
-  - Extração acíclica do pipeline de ROMs em `RomCacheStore`, `RomArchiveExtractor` e `RomDownloadClient` atrás da fachada `EphemeralRomManager`, mantendo 100% dos contratos e invariantes existentes.
-  - Adição de documentação arquitetural (`docs/ARCHITECTURE.md` com mapa de threading `UI` / `IO` / `GLThread` e ADRs), testes isolados dos novos componentes (`RomStorageModularizationTest`) e renomeação dos testes `Wave*Test` para nomes orientados a domínio.
+### v1.3.24 (código 38)
+- **Publicação OTA atômica e idempotente (`.github/workflows/release.yml`):**
+  - Desativação de cancelamento no meio da publicação (`cancel-in-progress: false`), criação/reuso da release em rascunho oculto (`--draft`), envio dos assets (`RetroConsole3D-FireTV.apk` e `version.json`), conferência automática dos tamanhos via `--json assets` e promoção final atômica (`--draft=false --latest`).
+- **Guia de primeiro uso, painel Sobre atualizado e documentação 2D Online (`AppAboutInfo` / `HomeActivity` / `README.md`):**
+  - Exibição automática única na primeira abertura (persistida em `UserPrefsRepository` e reabrível a qualquer momento em **Sobre**) diferenciando explicitamente **Jogos 3D (PS1 e N64)** de **Clássicos 2D Online (Arcade, SNES e Mega Drive)**, inclusive atalhos (`L3+R3`/`Select+Start` vs. `Menu`/`L1+R1`, `Voltar 2×`), Cursor Virtual TV, Trocar `P1 ↔ P2`, cache, saves e aviso legal.
+  - Alinhamento do `README.md` com a tabela completa de controles e recursos dos Clássicos 2D Online.
 
-> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.22`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
+> Para o histórico completo de todas as versões anteriores (`v1.0.0` a `v1.3.23`), consulte o [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
 
