@@ -7,6 +7,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.24 (código 38)
+- **Publicação OTA atômica e idempotente (`.github/workflows/release.yml`):**
+  - Alteração de `cancel-in-progress: false` para não interromper publicações em andamento, criação/reuso da release em `--draft`, upload idempotente de `RetroConsole3D-FireTV.apk` e `version.json`, validação automática de existência e tamanho via `--json assets` e promoção atômica final com `--draft=false --latest`.
+- **Tela de primeiro uso, painel Sobre unificado e guia de Clássicos 2D Online (`AppAboutInfo` / `HomeActivity` / `UserPrefsRepository`):**
+  - Atualização do `AppAboutInfo` diferenciando com clareza **Jogos 3D (PS1 e N64)** (*Menu Rápido* via `L3+R3`/`Select+Start`/`Menu`/`Voltar`, DualShock/Digital no PS1, troca de disco, auto-saves e Manter no Cache) de **Clássicos 2D Online (Arcade, SNES e Mega Drive)** (execução online sem ocupar espaço, *Menu 2D* via `Menu`/`L1+R1`/`L3+R3`/`Select+Start`, `Voltar 2×` para sair, Cursor Virtual TV, Trocar `P1 ↔ P2`, Modo Leve GPU, Volume/Cheats).
+  - Exibição automática única desse guia na primeira abertura do aplicativo (sem bloquear retomada de OTA pendente e com rolagem vertical por D-Pad), permanecendo acessível a qualquer momento no botão **Sobre**.
+- **Documentação alinhada (`README.md`):**
+  - Adição da seção dedicada de controles e recursos do Menu 2D para **Clássicos 2D Online (Arcade, SNES e Mega Drive)**.
+
 ### v1.3.23 (código 37)
 - **Modularização interna do pipeline de ROMs (`EphemeralRomManager`):**
   - Divisão da antiga classe monolítica (~3.380 linhas) em componentes coesos com grafo de dependências estritamente acíclico: [`RomCacheStore`](app/src/main/java/com/retroconsole3d/tv/data/RomCacheStore.kt) (caches `active_rom/` e `kept_rom/`, saves, validações e limpeza), [`RomArchiveExtractor`](app/src/main/java/com/retroconsole3d/tv/data/RomArchiveExtractor.kt) (`.7z`/`.rar`/`.zip`, `.ecm`, validação de cabeçalho e proteção anti Zip-Slip) e [`RomDownloadClient`](app/src/main/java/com/retroconsole3d/tv/data/RomDownloadClient.kt) (HTTP/HTTPS, Drive, `SpeedProbe` e coordenação com `SegmentedRangeDownloader`), preservando `EphemeralRomManager` como fachada compatível.
