@@ -7,6 +7,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.27 (código 41)
+- **Migração completa do catálogo Nintendo 64 para links diretos HTTPS de alta velocidade:**
+  - 100% dos 296 jogos de N64 migrados para URLs diretas `.7z` hospedadas em CDN de alta velocidade (`lolroms.com`) com espelhos de contingência `.zip` (`retrostic.com`).
+  - Fim da dependência de Google Drive e de `DRIVE_API_KEY` para o N64: downloads paralelos em 4 conexões (`SegmentedRangeDownloader`), livres de limites de cota e sem páginas de confirmação de vírus.
+
 ### v1.3.26 (código 40)
 - **Enquadramento do N64 sem faixas de ruído nas bordas (`CoreConfig` / `NativePlayerActivity`):**
   - Ativado o corte de *overscan* do núcleo `mupen64plus_next` (topo/base 10 e laterais 8 pixels nativos) e zoom sutil de 2% (`resolveSurfaceScale`) apenas no N64, eliminando as faixas com artefatos em jogos como *Star Fox 64* sem cortar HUD/textos. O PS1 permanece idêntico e nada é alterado no OpenGL em tempo de execução.
