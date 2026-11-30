@@ -7,6 +7,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.25 (código 39)
+- **Correção da verificação de assinatura OTA no Android 9–11 / Fire OS 7–8 (`AppUpdateManager`):**
+  - Correção do falso positivo *"Assinatura do APK divergente"* no OTA causado pelo bug do `getPackageArchiveInfo(..., GET_SIGNING_CERTIFICATES)` em API 28–30 (`signingInfo == null`).
+  - Passa a combinar `GET_SIGNING_CERTIFICATES | GET_SIGNATURES` e usar a cadeia `apkContentsSigners` → `signingCertificateHistory` → `signatures` → leitura X.509 direta via `JarFile` validado, mantendo o bloqueio estrito contra APKs de certificado diferente.
+
 ### v1.3.24 (código 38)
 - **Publicação OTA atômica e idempotente (`.github/workflows/release.yml`):**
   - Alteração de `cancel-in-progress: false` para não interromper publicações em andamento, criação/reuso da release em `--draft`, upload idempotente de `RetroConsole3D-FireTV.apk` e `version.json`, validação automática de existência e tamanho via `--json assets` e promoção atômica final com `--draft=false --latest`.
