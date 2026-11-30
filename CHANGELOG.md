@@ -7,6 +7,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## Versões Publicadas
 
+### v1.3.28 (código 42)
+- **Correção crítica na preservação de capas do N64 (`DriveFolderSync` / `HomeActivity`):**
+  - Desativada a consulta em segundo plano a pastas legadas do Google Drive no `DriveFolderSync.syncFolders` (já que 100% dos catálogos N64 e PS1 agora utilizam links diretos HTTPS de alta velocidade).
+  - Blindado o `DriveFolderSync.mergeWithEmbeddedCatalog` para recuperar e preservar o `coverAssetPath` original caso algum item remoto sem capa seja processado, eliminando o problema em que as capas de N64 sumiam ao abrir o app.
+
 ### v1.3.27 (código 41)
 - **Migração completa do catálogo Nintendo 64 para links diretos HTTPS de alta velocidade:**
   - 100% dos 296 jogos de N64 migrados para URLs diretas `.7z` hospedadas em CDN de alta velocidade (`lolroms.com`) com espelhos de contingência `.zip` (`retrostic.com`).
